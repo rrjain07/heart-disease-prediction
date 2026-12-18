@@ -15,6 +15,7 @@ st.set_page_config(
 
 st.markdown("""
 <style>
+
     .stApp {
         background-color: #f4f7fb;
     }
@@ -39,6 +40,31 @@ st.markdown("""
         font-size: 22px;
         font-weight: 700;
         margin-top: 15px;
+        margin-bottom: 20px;
+    }
+
+    /* INPUT LABELS */
+
+    [data-testid="stWidgetLabel"] p {
+        color: #17324d !important;
+        font-size: 16px !important;
+        font-weight: 700 !important;
+    }
+
+    [data-testid="stWidgetLabel"] {
+        color: #17324d !important;
+    }
+
+    .stNumberInput label,
+    .stSelectbox label {
+        color: #17324d !important;
+        font-weight: 700 !important;
+    }
+
+    /* INPUT BOXES */
+
+    div[data-baseweb="select"] {
+        border-radius: 8px;
     }
 
     div.stButton > button {
@@ -56,6 +82,8 @@ st.markdown("""
         background-color: #c92e48;
         color: white;
     }
+
+    /* RESULT CARD */
 
     .result-card {
         background-color: white;
@@ -75,6 +103,7 @@ st.markdown("""
     footer {
         visibility: hidden;
     }
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -108,7 +137,7 @@ st.write(
 )
 
 
-# ---------------- INPUT FORM ----------------
+# ---------------- PERSONAL INFORMATION ----------------
 
 st.markdown(
     '<div class="section-title">👤 Personal Information</div>',
@@ -118,25 +147,54 @@ st.markdown(
 col1, col2 = st.columns(2)
 
 with col1:
-    age = st.number_input("Age (years)", 20, 100, 50)
-    sex = st.selectbox("Sex", ["Female", "Male"])
+
+    age = st.number_input(
+        "Age (years)",
+        min_value=20,
+        max_value=100,
+        value=50
+    )
+
+    sex = st.selectbox(
+        "Sex",
+        ["Female", "Male"]
+    )
+
     cp = st.selectbox(
         "Chest Pain Type",
-        ["asymptomatic", "atypical angina", "non-anginal", "typical angina"]
+        [
+            "asymptomatic",
+            "atypical angina",
+            "non-anginal",
+            "typical angina"
+        ]
     )
 
 with col2:
+
     trestbps = st.number_input(
-        "Resting Blood Pressure (mm Hg)", 80, 220, 120
-    )
-    chol = st.number_input(
-        "Cholesterol (mg/dl)", 100, 600, 200
-    )
-    fbs = st.selectbox(
-        "Fasting Blood Sugar > 120 mg/dl",
-        ["False", "True"]
+        "Resting Blood Pressure (mm Hg)",
+        min_value=80,
+        max_value=220,
+        value=120
     )
 
+    chol = st.number_input(
+        "Cholesterol (mg/dl)",
+        min_value=100,
+        max_value=600,
+        value=200
+    )
+
+    fbs_input = st.selectbox(
+        "Fasting Blood Sugar > 120 mg/dl",
+        ["No", "Yes"]
+    )
+
+    fbs = fbs_input == "Yes"
+
+
+# ---------------- HEART EXAMINATION DETAILS ----------------
 
 st.markdown("---")
 
@@ -148,28 +206,47 @@ st.markdown(
 col3, col4 = st.columns(2)
 
 with col3:
+
     restecg = st.selectbox(
         "Resting ECG",
-        ["lv hypertrophy", "normal", "st-t abnormality"]
+        [
+            "lv hypertrophy",
+            "normal",
+            "st-t abnormality"
+        ]
     )
 
     thalch = st.number_input(
-        "Maximum Heart Rate Achieved", 60, 220, 150
+        "Maximum Heart Rate Achieved",
+        min_value=60,
+        max_value=220,
+        value=150
     )
 
-    exang = st.selectbox(
-        "Exercise Induced Angina",
-        ["False", "True"]
+    exang_input = st.selectbox(
+        "Exercise-Induced Angina",
+        ["No", "Yes"]
     )
+
+    exang = exang_input == "Yes"
 
     oldpeak = st.number_input(
-        "ST Depression (Oldpeak)", -3.0, 7.0, 1.0, step=0.1
+        "ST Depression (Oldpeak)",
+        min_value=-3.0,
+        max_value=7.0,
+        value=1.0,
+        step=0.1
     )
 
 with col4:
+
     slope = st.selectbox(
         "Slope of Peak Exercise ST Segment",
-        ["downsloping", "flat", "upsloping"]
+        [
+            "downsloping",
+            "flat",
+            "upsloping"
+        ]
     )
 
     ca = st.selectbox(
@@ -179,7 +256,11 @@ with col4:
 
     thal = st.selectbox(
         "Thal",
-        ["fixed defect", "normal", "reversable defect"]
+        [
+            "fixed defect",
+            "normal",
+            "reversable defect"
+        ]
     )
 
 
@@ -252,3 +333,4 @@ st.markdown(
     "</center>",
     unsafe_allow_html=True
 )
+
